@@ -1,1 +1,4 @@
 target/
+
+# Claude Code worktrees, one per parallel change (gw)
+.claude/worktrees/

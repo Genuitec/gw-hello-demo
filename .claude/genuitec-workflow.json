@@ -1,0 +1,27 @@
+{
+  "baseRef": "origin/main",
+  "tests": {
+    "allowDisabledRemoval": true
+  },
+  "specs": {
+    "dir": "docs/specs",
+    "reminder": true,
+    "ci": "warn",
+    "review": "author"
+  },
+  "concerns": {
+    "complexity": {
+      "mode": "off",
+      "maxCyclomatic": 10,
+      "maxMethodLines": 30,
+      "tool": "builtin"
+    }
+  },
+  "run": {
+    "openPr": "draft"
+  },
+  "issues": {
+    "tracker": "github"
+  },
+  "stack": "java"
+}

@@ -1,0 +1,48 @@
+name: gw checks
+
+# gw checks on every pull request:
+# - "existing tests unchanged": backstop for the gw QA immutability rule. Fails a pull request that
+#   modifies, deletes or renames a test file that exists on the base branch. Deleting only @Disabled
+#   lines (re-enabling a fixed known-bug test) is allowed. Make it a required status check so a
+#   failure blocks the merge.
+# - "spec for behavior changes": the spec-first rule. Warns (the job passes) when production Java,
+#   plugin.xml, .exsd or MANIFEST.MF dependencies change with no change spec and no
+#   "Trivial-fix exemption:" commit; fails instead with "specs": { "ci": "fail" } in
+#   .claude/genuitec-workflow.json.
+# Copy ci/check-test-immutability.mjs and ci/check-spec.mjs from Genuitec/genuitec-claude-workflow
+# to .github/scripts/ in this repo; the plugin repo is private, so this workflow cannot fetch them.
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test-immutability:
+    name: existing tests unchanged
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check existing tests are unchanged
+        run: node .github/scripts/check-test-immutability.mjs --repo . --base "origin/${{ github.base_ref }}"
+
+  spec-check:
+    name: spec for behavior changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check behavior changes have a spec
+        run: node .github/scripts/check-spec.mjs --repo . --base "origin/${{ github.base_ref }}"

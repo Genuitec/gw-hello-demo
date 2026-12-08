@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "genuitec": {
+      "source": {
+        "source": "github",
+        "repo": "Genuitec/genuitec-claude-workflow"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "gw@genuitec": true
+  }
+}
